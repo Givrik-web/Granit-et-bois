@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Demandes de soumission — Granit & Bois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6f4ef;--paper:#fff;--ink:#1d2329;--ink2:#4a535c;--muted:#7b848c;--line:#e3dfd6;--accent:#e8772e;--soft:#fbeee4;
+        --s-nouvelle:#e8772e;--s-contactee:#3b82c4;--s-visite:#8b5cf6;--s-gagnee:#2f8f5b;--s-perdue:#9aa1a7}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+  h1,h2,b.big{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+  button,input{font-family:inherit;font-size:1rem}
+  .login{min-height:100vh;display:grid;place-items:center;padding:20px}
+  .login form{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:38px;width:min(400px,100%);display:grid;gap:14px}
+  .login h1{font-size:1.8rem}.login p{color:var(--muted);font-size:.9rem;margin-top:-8px}
+  input{padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
+  input:focus{outline:none;border-color:var(--accent)}
+  .btn{padding:13px;border-radius:50px;border:none;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+  .err{color:#c0392b;font-size:.88rem;min-height:1.2em}
+  .app{display:none}
+  header{background:var(--ink);color:#fff;padding:16px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+  header h1{font-size:1.3rem}
+  header .live{font-size:.8rem;color:#9fdcb8}
+  header .sp{flex:1}
+  .hb{padding:8px 14px;border-radius:50px;border:1px solid #3a434c;background:transparent;color:#fff;cursor:pointer;font-size:.85rem}
+  .demo{background:#fff4d6;color:#7a5a00;padding:10px 24px;font-size:.86rem;display:none}
+  main{max-width:1000px;margin:auto;padding:24px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .stat b{display:block;font-family:'Space Grotesk';font-size:1.8rem;line-height:1.1}
+  .stat small{color:var(--muted);font-size:.8rem}
+  .stat.hot b{color:var(--accent)}
+  .filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;padding-bottom:4px}
+  .f{flex:0 0 auto;padding:8px 15px;border-radius:50px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:.88rem;color:var(--ink)}
+  .f.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .f span{opacity:.6;margin-left:4px}
+  .list{display:grid;gap:12px}
+  .lead{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:10px 20px}
+  .lead.new{animation:flash 1s 3}
+  @keyframes flash{50%{box-shadow:0 0 0 3px var(--accent)}}
+  .lead h3{font-size:1.08rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:50px;color:#fff;background:var(--c)}
+  .meta{color:var(--ink2);font-size:.88rem;margin-top:4px}
+  .meta a{color:var(--ink);font-weight:500}
+  .est{text-align:right}
+  .est b{font-family:'Space Grotesk';font-size:1.2rem;display:block}
+  .est small{color:var(--muted);font-size:.78rem}
+  .msg{grid-column:1/-1;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:.9rem;color:var(--ink2)}
+  .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+  .a{padding:7px 13px;border-radius:50px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:.82rem;color:var(--ink)}
+  .a:hover{border-color:var(--ink)}
+  .a.on{background:var(--c);border-color:var(--c);color:#fff}
+  .a.call{background:var(--ink);color:#fff;border-color:var(--ink);text-decoration:none}
+  .empty{text-align:center;color:var(--muted);padding:60px 20px;border:1.5px dashed var(--line);border-radius:16px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:50px;font-weight:500;transition:.35s;z-index:9}
+  .toast.show{transform:translate(-50%,0)}
+  @media (max-width:700px){
+    .stats{grid-template-columns:1fr 1fr}
+    .lead{grid-template-columns:1fr}
+    .est{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="login" id="login">
+  <form id="lf">
+    <h1>Granit &amp; Bois</h1>
+    <p>Espace entrepreneur — demandes de soumission</p>
+    <input type="email" id="em" placeholder="Courriel" required autocomplete="username">
+    <input type="password" id="pw" placeholder="Mot de passe" required autocomplete="current-password">
+    <div class="err" id="err"></div>
+    <button class="btn">Se connecter</button>
+  </form>
+</div>
+
+<div class="app" id="app">
+  <header>
+    <h1>Granit &amp; Bois · Demandes</h1>
+    <span class="live" id="live">● En direct</span>
+    <span class="sp"></span>
+    <button class="hb" id="snd">🔔 Son activé</button>
+    <button class="hb" id="out">Déconnexion</button>
+  </header>
+  <div class="demo" id="demo">Mode démo : les demandes viennent de ce navigateur seulement. Envoie une soumission sur le site, puis reviens ici.</div>
+  <main>
+    <div class="stats">
+      <div class="stat hot"><b id="s-new">0</b><small>Nouvelles à rappeler</small></div>
+      <div class="stat"><b id="s-open">0 $</b><small>Valeur en cours (estimée)</small></div>
+      <div class="stat"><b id="s-won">0 $</b><small>Contrats gagnés</small></div>
+      <div class="stat"><b id="s-rate">—</b><small>Taux de conversion</small></div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* Même configuration que sur index.html */
+const firebaseConfig = {
+  apiKey: "AIzaSyBJTTTx1GLP4riFVm-Lh3iSzFa5i0Zs3ug",
+  authDomain: "granit-et-bois.firebaseapp.com",
+  projectId: "granit-et-bois",
+  storageBucket: "granit-et-bois.firebasestorage.app",
+  messagingSenderId: "173899075129",
+  appId: "1:173899075129:web:b39275e35ea0426a59c7e8"
+};
+const DEMO = firebaseConfig.apiKey === "A_REMPLACER";
+
+const STATUSES = [
+  { id:'nouvelle',  label:'Nouvelle' },
+  { id:'contactee', label:'Contactée' },
+  { id:'visite',    label:'Visite planifiée' },
+  { id:'gagnee',    label:'Gagnée' },
+  { id:'perdue',    label:'Perdue' }
+];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('fr-CA') + ' $';
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m/60)} h` : `il y a ${Math.round(m/1440)} j`; };
+
+let leads = [], filter = 'tous', first = true, fresh = [], soundOn = true, ctx;
+
+/* ---------- Données : Firebase ou démo locale ---------- */
+let api;
+if (DEMO) {
+  const read = () => JSON.parse(localStorage.getItem('gb-demandes') || '[]');
+  api = {
+    login: async () => {}, logout: async () => { sessionStorage.removeItem('gb-in'); show(false); },
+    onAuth: cb => cb(sessionStorage.getItem('gb-in') ? {} : null),
+    watch: cb => { cb(read()); window.addEventListener('storage', e => { if (e.key === 'gb-demandes') cb(read()); }); return () => {}; },
+    setStatus: async (id, s) => { const all = read().map(x => x.id === id ? { ...x, status: s } : x); localStorage.setItem('gb-demandes', JSON.stringify(all)); leads = all; render(); }
+  };
+  $('#demo').style.display = 'block';
+} else {
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js");
+  const fs = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
+  const au = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js");
+  const app = initializeApp(firebaseConfig), db = fs.getFirestore(app), auth = au.getAuth(app);
+  api = {
+    login: (e, p) => au.signInWithEmailAndPassword(auth, e, p),
+    logout: () => au.signOut(auth),
+    onAuth: cb => au.onAuthStateChanged(auth, cb),
+    watch: cb => fs.onSnapshot(fs.query(fs.collection(db, 'demandes'), fs.orderBy('createdAt', 'desc')),
+      snap => cb(snap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: d.data().createdAt?.toMillis?.() || Date.now() }))),
+      err => { console.error(err); $('#live').textContent = '● Connexion perdue'; $('#live').style.color = '#f87171'; }),
+    setStatus: (id, s) => fs.updateDoc(fs.doc(db, 'demandes', id), { status: s })
+  };
+}
+
+/* ---------- Connexion ---------- */
+let stop = null;
+function show(on){
+  $('#login').style.display = on ? 'none' : 'grid';
+  $('#app').style.display = on ? 'block' : 'none';
+  if (stop) { stop(); stop = null; }
+  if (on) stop = api.watch(list => {
+    fresh = first ? [] : list.filter(x => !leads.some(l => l.id === x.id)).map(x => x.id);
+    leads = list; render();
+    if (fresh.length) { beep(); const l = list.find(x => x.id === fresh[0]); toast(`🔔 Nouvelle demande : ${l.typeLabel} · ${l.name}`); }
+    first = false;
+  });
+}
+$('#lf').onsubmit = async e => {
+  e.preventDefault(); $('#err').textContent = '';
+  try { await api.login($('#em').value.trim(), $('#pw').value); if (DEMO) { sessionStorage.setItem('gb-in', '1'); show(true); } }
+  catch { $('#err').textContent = 'Courriel ou mot de passe incorrect.'; }
+};
+$('#out').onclick = () => api.logout();
+api.onAuth(u => show(!!u));
+
+/* ---------- Affichage ---------- */
+function render(){
+  const count = s => leads.filter(l => l.status === s).length;
+  const open = leads.filter(l => ['nouvelle','contactee','visite'].includes(l.status));
+  const won = leads.filter(l => l.status === 'gagnee'), closed = won.length + count('perdue');
+  $('#s-new').textContent = count('nouvelle');
+  $('#s-open').textContent = fmt(open.reduce((s, l) => s + (l.estMin + l.estMax) / 2, 0));
+  $('#s-won').textContent = fmt(won.reduce((s, l) => s + (l.estMin + l.estMax) / 2, 0));
+  $('#s-rate').textContent = closed ? Math.round(won.length / closed * 100) + ' %' : '—';
+
+  $('#filters').innerHTML = [{ id:'tous', label:'Toutes' }, ...STATUSES].map(s =>
+    `<button class="f${filter === s.id ? ' on' : ''}" data-f="${s.id}">${s.label}<span>${s.id === 'tous' ? leads.length : count(s.id)}</span></button>`).join('');
+
+  const shown = filter === 'tous' ? leads : leads.filter(l => l.status === filter);
+  $('#list').innerHTML = shown.length ? shown.map(l => {
+    const st = STATUSES.find(s => s.id === l.status) || STATUSES[0];
+    return `<article class="lead${fresh.includes(l.id) ? ' new' : ''}" style="--c:var(--s-${st.id})">
+      <div>
+        <h3>${esc(l.typeLabel)} · ${esc(l.name)} <span class="pill">${st.label}</span></h3>
+        <div class="meta">${esc(l.size)} ${esc(l.unit)} · ${esc(l.finish)} · ${esc(l.when)} · ${esc(l.city)} · #${esc(l.ref)} · ${ago(l.createdAt)}</div>
+        <div class="meta"><a href="tel:${esc(l.phone)}">📞 ${esc(l.phone)}</a>${l.email ? ` · <a href="mailto:${esc(l.email)}">✉️ ${esc(l.email)}</a>` : ''}</div>
+      </div>
+      <div class="est"><b>${fmt(l.estMin)} – ${fmt(l.estMax)}</b><small>Estimation affichée au client</small></div>
+      ${l.message ? `<div class="msg">« ${esc(l.message)} »</div>` : ''}
+      <div class="acts">
+        <a class="a call" href="tel:${esc(l.phone)}">Appeler</a>
+        ${STATUSES.map(s => `<button class="a${s.id === l.status ? ' on' : ''}" style="--c:var(--s-${s.id})" data-id="${esc(l.id)}" data-s="${s.id}">${s.label}</button>`).join('')}
+      </div>
+    </article>`;
+  }).join('') : `<div class="empty">${leads.length ? 'Aucune demande dans cette catégorie.' : 'Aucune demande pour le moment. Elles apparaîtront ici en direct.'}</div>`;
+}
+$('#filters').onclick = e => { const b = e.target.closest('.f'); if (!b) return; filter = b.dataset.f; fresh = []; render(); };
+$('#list').onclick = async e => {
+  const b = e.target.closest('[data-s]'); if (!b) return;
+  b.disabled = true;
+  try { await api.setStatus(b.dataset.id, b.dataset.s); } catch (err) { console.error(err); toast('Erreur : action impossible.'); b.disabled = false; }
+};
+setInterval(() => { fresh = []; if (leads.length) render(); }, 60000);
+
+/* ---------- Son & notifications ---------- */
+$('#snd').onclick = () => { soundOn = !soundOn; $('#snd').textContent = soundOn ? '🔔 Son activé' : '🔕 Son coupé'; if (soundOn) beep(); };
+function beep(){
+  if (!soundOn) return;
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    [0, .18].forEach((t, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = [660, 990][i];
+      g.gain.setValueAtTime(.25, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + t + .25);
+      o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .25); });
+  } catch {}
+}
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 3500); }
+</script>
+</body>
+</html>

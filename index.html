@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Granit & Bois — Rénovations résidentielles à Montréal</title>
+<meta name="description" content="Rénovation de cuisines, salles de bain et sous-sols à Montréal. Estimation instantanée en ligne et soumission gratuite en 48 h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ef; --paper:#fff; --ink:#1d2329; --ink2:#4a535c; --muted:#7b848c;
+    --line:#e3dfd6; --accent:#e8772e; --accent2:#c95f1a; --soft:#fbeee4; --green:#2f8f5b;
+    --r:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.1}
+  a{color:inherit}
+  button,input,select,textarea{font-family:inherit;font-size:1rem}
+  .wrap{width:min(1120px,100% - 40px);margin:auto}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:50px;border:none;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:.2s}
+  .btn:hover{background:var(--accent2);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:12px}
+  section{padding:90px 0}
+  .head{max-width:640px;margin-bottom:44px}
+  .head h2{font-size:clamp(2rem,4vw,2.8rem)}
+  .head p{color:var(--ink2);margin-top:12px}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:28px;height:70px}
+  .logo{font-size:1.3rem;font-weight:700;display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo i{width:34px;height:34px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+  .logo small{display:block;font-family:'Inter';font-size:.68rem;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .links{display:flex;gap:24px;margin-left:auto}
+  .links a{text-decoration:none;font-size:.93rem;color:var(--ink2);font-weight:500}
+  .links a:hover{color:var(--ink)}
+  nav .btn{padding:11px 20px;font-size:.9rem;white-space:nowrap}
+  .phone{font-weight:600;text-decoration:none;font-size:.93rem}
+
+  /* Hero */
+  .hero{padding:70px 0 90px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+  .hero h1 span{color:var(--accent)}
+  .hero p.lead{font-size:1.15rem;color:var(--ink2);margin:20px 0 30px;max-width:520px}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .trust{display:flex;gap:22px;margin-top:36px;flex-wrap:wrap}
+  .trust div{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--ink2)}
+  .trust b{display:block;color:var(--ink);font-size:.95rem}
+  .trust svg{flex:0 0 22px;color:var(--accent)}
+
+  /* Avant / Après */
+  .ba{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:5/4;box-shadow:0 30px 60px -25px rgba(29,35,41,.35);user-select:none;touch-action:pan-y;background:#ddd}
+  .ba svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .ba .after{clip-path:inset(0 0 0 50%)}
+  .ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+  .ba .handle::after{content:'⟷';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.2rem;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .ba .tag{position:absolute;top:16px;padding:6px 12px;border-radius:50px;font-size:.75rem;font-weight:600;letter-spacing:.06em;background:rgba(29,35,41,.75);color:#fff;pointer-events:none}
+  .ba .tag.l{left:16px}.ba .tag.r{right:16px;background:var(--accent)}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .ba-cap{display:flex;justify-content:space-between;margin-top:14px;font-size:.88rem;color:var(--ink2)}
+  .ba-cap b{color:var(--ink)}
+
+  /* Services */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(29,35,41,.3)}
+  .card .ic{width:50px;height:50px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px}
+  .card h3{font-size:1.25rem;margin-bottom:8px}
+  .card p{color:var(--ink2);font-size:.94rem}
+  .card .from{display:block;margin-top:16px;font-size:.85rem;color:var(--muted)}
+  .card .from b{color:var(--ink)}
+  .card button{margin-top:16px;background:none;border:none;color:var(--accent2);font-weight:600;cursor:pointer;padding:0}
+
+  /* Process */
+  .dark{background:var(--ink);color:#fff}
+  .dark .head p{color:#b6bec5}
+  .dark .eyebrow{color:#f2a26b}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  .steps div{border-top:2px solid #3a434c;padding-top:22px;counter-increment:s}
+  .steps div::before{content:'0' counter(s);font-family:'Space Grotesk';font-size:2.4rem;font-weight:700;color:var(--accent);display:block;margin-bottom:8px}
+  .steps h3{font-size:1.15rem;margin-bottom:6px}
+  .steps p{color:#b6bec5;font-size:.92rem}
+
+  /* Projets */
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .proj{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .proj .pic{aspect-ratio:4/3;position:relative}
+  .proj .pic svg{width:100%;height:100%;display:block}
+  .proj .pic span{position:absolute;left:14px;bottom:14px;background:#fff;padding:5px 11px;border-radius:50px;font-size:.75rem;font-weight:600}
+  .proj .txt{padding:20px}
+  .proj h3{font-size:1.1rem}
+  .proj .meta{display:flex;gap:16px;margin-top:10px;font-size:.84rem;color:var(--ink2)}
+  .proj .meta b{color:var(--ink)}
+
+  /* Soumission */
+  .quote{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:start}
+  .quote aside{position:sticky;top:100px}
+  .perks{list-style:none;margin-top:24px;display:grid;gap:14px}
+  .perks li{display:flex;gap:12px;color:var(--ink2)}
+  .perks li::before{content:'✓';flex:0 0 26px;height:26px;border-radius:50%;background:var(--soft);color:var(--accent2);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+  .form{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 30px 60px -40px rgba(29,35,41,.4)}
+  .progress{display:flex;gap:6px;margin-bottom:26px}
+  .progress i{flex:1;height:5px;border-radius:5px;background:var(--line);transition:.3s}
+  .progress i.on{background:var(--accent)}
+  .stepper{font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .form h3{font-size:1.5rem;margin:4px 0 20px}
+  .pane{display:none;animation:fade .35s}
+  .pane.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .opt{padding:16px 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;text-align:center;transition:.2s;color:var(--ink)}
+  .opt .e{font-size:1.6rem;display:block;margin-bottom:4px}
+  .opt b{font-size:.88rem;font-weight:600}
+  .opt:hover{border-color:#d7b89f}
+  .opt.on{border-color:var(--accent);background:var(--soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:10px 16px;border-radius:50px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:.9rem;color:var(--ink);transition:.2s}
+  .chip.on{border-color:var(--accent);background:var(--soft);font-weight:600}
+  .field{display:grid;gap:7px;margin-bottom:18px}
+  .field label{font-size:.88rem;font-weight:600}
+  .field small{color:var(--muted);font-weight:400}
+  input[type=text],input[type=tel],input[type=email],textarea{padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+  textarea{min-height:96px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .range{display:flex;align-items:center;gap:14px}
+  .range input{flex:1;accent-color:var(--accent)}
+  .range output{font-family:'Space Grotesk';font-weight:700;font-size:1.2rem;min-width:92px;text-align:right}
+  .estimate{margin-top:22px;padding:20px;border-radius:16px;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .estimate small{color:#b6bec5;font-size:.8rem;display:block}
+  .estimate b{font-family:'Space Grotesk';font-size:1.6rem;color:#f6a26a}
+  .nav-btns{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
+  .nav-btns .btn.ghost{padding:12px 20px}
+  .err{color:#c0392b;font-size:.88rem;margin-top:10px;display:none}
+  .done{text-align:center;padding:20px 0}
+  .done .big{width:74px;height:74px;border-radius:50%;background:#e4f3ea;color:var(--green);display:grid;place-items:center;font-size:2rem;margin:0 auto 18px}
+  .done h3{margin-bottom:10px}
+  .done p{color:var(--ink2)}
+  .done .ref{display:inline-block;margin-top:16px;padding:8px 16px;border-radius:50px;background:var(--bg);font-weight:600}
+
+  /* Zones + FAQ */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .zones{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .zones span{padding:8px 14px;border-radius:50px;background:var(--paper);border:1px solid var(--line);font-size:.88rem}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:10px}
+  summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+  summary::after{content:'+';color:var(--accent);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:'–'}
+  details p{color:var(--ink2);margin-top:10px;font-size:.94rem}
+
+  footer{background:var(--ink);color:#b6bec5;padding:50px 0 30px;font-size:.9rem}
+  footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+  footer h4{color:#fff;font-family:'Space Grotesk';margin-bottom:12px}
+  footer a{color:#b6bec5;text-decoration:none;display:block;margin-bottom:6px}
+  footer .logo{color:#fff}
+  footer .logo i{background:var(--accent)}
+  .credit{grid-column:1/-1;border-top:1px solid #333b43;padding-top:20px;margin-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem}
+
+  /* Chatbot */
+  .fab{position:fixed;right:22px;bottom:22px;z-index:40;width:62px;height:62px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:1.6rem;cursor:pointer;box-shadow:0 12px 30px -8px rgba(232,119,46,.7);transition:.25s}
+  .fab:hover{transform:scale(1.06)}
+  .fab .dot{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:#2fbf71;border:2px solid #fff}
+  .chat{position:fixed;right:22px;bottom:96px;z-index:40;width:min(380px,calc(100% - 28px));height:min(560px,calc(100vh - 130px));background:#fff;border-radius:22px;box-shadow:0 30px 70px -20px rgba(29,35,41,.45);display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:.25s}
+  .chat.open{transform:none;opacity:1;pointer-events:auto}
+  .chat header{background:var(--ink);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+  .chat header .av{width:40px;height:40px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:1.2rem}
+  .chat header b{display:block;font-family:'Space Grotesk'}
+  .chat header small{color:#9fdcb8;font-size:.78rem}
+  .chat header button{margin-left:auto;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer}
+  .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+  .m{max-width:85%;padding:11px 14px;border-radius:16px;font-size:.92rem;line-height:1.45;animation:fade .3s}
+  .m.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+  .m.me{background:var(--ink);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .typing{display:flex;gap:4px;padding:14px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes b{50%{transform:translateY(-4px);opacity:.4}}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:#fff}
+  .quick button{padding:7px 12px;border-radius:50px;border:1px solid var(--line);background:var(--bg);font-size:.8rem;cursor:pointer}
+  .quick button:hover{border-color:var(--accent)}
+  .chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+  .chat form input{flex:1;padding:11px 14px;border-radius:50px;border:1.5px solid var(--line);background:var(--bg)}
+  .chat form button{width:44px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:1.1rem;cursor:pointer}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .links,.phone{display:none}
+    nav .btn{margin-left:auto}
+    .hero .wrap,.quote,.two{grid-template-columns:1fr}
+    .quote aside{position:static}
+    .grid3,.projects{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    footer .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    section{padding:64px 0}
+    .hero{padding:40px 0 64px}
+    .grid3,.projects,.steps{grid-template-columns:1fr}
+    .opts{grid-template-columns:1fr 1fr}
+    .row2{grid-template-columns:1fr}
+    .form{padding:22px}
+    nav .btn{padding:10px 16px;font-size:.85rem}
+    .logo small{display:none}
+    .logo{font-size:1.1rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>
+      <span>Granit &amp; Bois<small>Rénovations résidentielles</small></span>
+    </a>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#projets">Réalisations</a>
+      <a href="#processus">Notre façon</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="tel:5145550199" class="phone">514 555-0199</a>
+    <a href="#soumission" class="btn">Soumission gratuite</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Montréal · Laval · Rive-Sud</span>
+      <h1>Rénovez <span>sans mauvaises surprises.</span></h1>
+      <p class="lead">Cuisines, salles de bain et sous-sols clés en main. Obtenez une estimation en 1 minute, puis une soumission détaillée et un prix ferme en 48 h.</p>
+      <div class="ctas">
+        <a href="#soumission" class="btn">Estimer mon projet →</a>
+        <a href="#projets" class="btn ghost">Voir nos réalisations</a>
+      </div>
+      <div class="trust">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Licence RBQ</b>Entrepreneur général</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg><span><b>Garantie 5 ans</b>Main-d'œuvre</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Prix ferme</b>En 48 h</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="ba" id="ba">
+        <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" id="ba-before"></svg>
+        <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" class="after" id="ba-after"></svg>
+        <span class="tag l">AVANT</span><span class="tag r">APRÈS</span>
+        <div class="handle" id="ba-handle"></div>
+        <input type="range" min="0" max="100" value="50" id="ba-range" aria-label="Comparer avant et après">
+      </div>
+      <div class="ba-cap"><span><b>Cuisine — Rosemont</b> · 6 semaines</span><span>Glisse pour comparer</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Nos services</span>
+      <h2>Un seul entrepreneur, du début à la fin.</h2>
+      <p>Plans, permis, démolition, plomberie, électricité, finition : on coordonne tous les corps de métier pour vous.</p>
+    </div>
+    <div class="grid3" id="svc"></div>
+  </div>
+</section>
+
+<section class="dark" id="processus">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Notre façon de faire</span>
+      <h2>Un projet clair, du premier appel à la dernière vis.</h2>
+      <p>Vous savez toujours où on en est, combien ça coûte et quand c'est fini.</p>
+    </div>
+    <div class="steps reveal">
+      <div><h3>Estimation en ligne</h3><p>Décrivez votre projet en 1 minute et recevez une fourchette de prix immédiate.</p></div>
+      <div><h3>Visite gratuite</h3><p>On mesure, on écoute vos idées et on vérifie l'état des lieux.</p></div>
+      <div><h3>Prix ferme en 48 h</h3><p>Une soumission détaillée, poste par poste. Pas de « surprises » en cours de route.</p></div>
+      <div><h3>Chantier propre</h3><p>Un chargé de projet unique, un échéancier respecté et un ménage chaque soir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Réalisations</span>
+      <h2>Quelques projets récents.</h2>
+      <p>Chaque projet est unique. Voici ce qu'on a livré dernièrement près de chez vous.</p>
+    </div>
+    <div class="projects" id="proj"></div>
+  </div>
+</section>
+
+<section id="soumission" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap quote">
+    <aside class="reveal">
+      <span class="eyebrow">Soumission gratuite</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.8rem)">Combien coûte votre projet ?</h2>
+      <p style="color:var(--ink2);margin-top:12px">Répondez à quelques questions et voyez tout de suite une estimation. Un chargé de projet vous rappelle ensuite pour une visite gratuite.</p>
+      <ul class="perks">
+        <li>Estimation instantanée, sans engagement</li>
+        <li>Rappel en moins de 24 h ouvrables</li>
+        <li>Prix ferme et détaillé après la visite</li>
+        <li>Vos informations restent confidentielles</li>
+      </ul>
+    </aside>
+
+    <div class="form reveal" id="qform">
+      <div class="progress" id="prog"><i class="on"></i><i></i><i></i><i></i></div>
+
+      <div class="pane on" data-p="1">
+        <span class="stepper">Étape 1 sur 4</span>
+        <h3>Quel type de travaux ?</h3>
+        <div class="opts" id="types"></div>
+      </div>
+
+      <div class="pane" data-p="2">
+        <span class="stepper">Étape 2 sur 4</span>
+        <h3 id="p2-title">Parlez-nous du projet</h3>
+        <div class="field">
+          <label id="size-label">Superficie approximative</label>
+          <div class="range"><input type="range" id="size"><output id="size-out"></output></div>
+        </div>
+        <div class="field">
+          <label>Niveau de finition</label>
+          <div class="chips" id="finish">
+            <button type="button" class="chip" data-v="0">Essentiel</button>
+            <button type="button" class="chip on" data-v="1">Confort</button>
+            <button type="button" class="chip" data-v="2">Haut de gamme</button>
+          </div>
+        </div>
+        <div class="estimate">
+          <div><small>Estimation indicative</small><b id="est">—</b></div>
+          <small style="max-width:200px">Prix réel confirmé après la visite, selon l'état des lieux.</small>
+        </div>
+      </div>
+
+      <div class="pane" data-p="3">
+        <span class="stepper">Étape 3 sur 4</span>
+        <h3>Quand souhaitez-vous commencer ?</h3>
+        <div class="field">
+          <div class="chips" id="when">
+            <button type="button" class="chip" data-v="Dès que possible">Dès que possible</button>
+            <button type="button" class="chip" data-v="D'ici 3 mois">D'ici 3 mois</button>
+            <button type="button" class="chip" data-v="Dans 3 à 6 mois">Dans 3 à 6 mois</button>
+            <button type="button" class="chip" data-v="Je m'informe">Je m'informe</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="q-msg">Décrivez votre projet <small>(facultatif)</small></label>
+          <textarea id="q-msg" maxlength="1000" placeholder="Ex. : on veut ouvrir le mur entre la cuisine et le salon, ajouter un îlot et changer le plancher."></textarea>
+        </div>
+      </div>
+
+      <div class="pane" data-p="4">
+        <span class="stepper">Étape 4 sur 4</span>
+        <h3>Où vous joindre ?</h3>
+        <div class="row2">
+          <div class="field"><label for="q-name">Nom complet</label><input type="text" id="q-name" maxlength="60" autocomplete="name"></div>
+          <div class="field"><label for="q-phone">Téléphone</label><input type="tel" id="q-phone" maxlength="14" autocomplete="tel" placeholder="(514) 555-0123"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="q-email">Courriel <small>(facultatif)</small></label><input type="email" id="q-email" maxlength="80" autocomplete="email"></div>
+          <div class="field"><label for="q-city">Ville / quartier</label><input type="text" id="q-city" maxlength="40" placeholder="Ex. : Rosemont"></div>
+        </div>
+        <div class="estimate" style="margin-top:4px">
+          <div><small id="sum-type">Votre projet</small><b id="est2">—</b></div>
+          <small style="max-width:200px">On vous rappelle en moins de 24 h ouvrables.</small>
+        </div>
+      </div>
+
+      <div class="pane" data-p="5">
+        <div class="done">
+          <div class="big">✓</div>
+          <h3>Demande envoyée !</h3>
+          <p id="done-txt"></p>
+          <span class="ref" id="done-ref"></span>
+          <div style="margin-top:22px"><button class="btn ghost" id="restart" type="button">Nouvelle demande</button></div>
+        </div>
+      </div>
+
+      <p class="err" id="qerr"></p>
+      <div class="nav-btns" id="navb">
+        <button type="button" class="btn ghost" id="back" style="visibility:hidden">← Retour</button>
+        <button type="button" class="btn" id="next">Continuer →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap two">
+    <div class="reveal">
+      <span class="eyebrow">Zones desservies</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.6rem)">On se déplace près de chez vous.</h2>
+      <p style="color:var(--ink2);margin-top:12px">Visite et soumission gratuites partout dans le Grand Montréal.</p>
+      <div class="zones">
+        <span>Rosemont</span><span>Plateau</span><span>Villeray</span><span>Ahuntsic</span><span>Verdun</span><span>NDG</span><span>Saint-Laurent</span><span>Laval</span><span>Longueuil</span><span>Brossard</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Questions fréquentes</span>
+      <details><summary>Combien de temps dure une rénovation de cuisine ?</summary><p>En général 4 à 8 semaines, selon l'ampleur des travaux et les délais des matériaux. L'échéancier exact est écrit dans la soumission.</p></details>
+      <details><summary>Est-ce que je dois m'occuper des permis ?</summary><p>Non. On prépare et on dépose les demandes de permis auprès de votre arrondissement ou de votre ville.</p></details>
+      <details><summary>Le prix peut-il changer en cours de route ?</summary><p>Le prix de la soumission est ferme. Il ne change que si vous demandez un ajout, ou si on découvre un problème caché (ex. : moisissure), et toujours avec votre accord écrit avant.</p></details>
+      <details><summary>Offrez-vous du financement ?</summary><p>Oui, des options de paiement échelonné sont possibles. Parlez-en à votre chargé de projet lors de la visite.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="#" class="logo"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Granit &amp; Bois</a>
+      <p style="margin-top:14px;max-width:320px">Rénovations résidentielles clés en main dans le Grand Montréal.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="tel:5145550199">514 555-0199</a>
+      <a href="#soumission">Demander une soumission</a>
+      <span>Lun – ven, 7 h – 17 h</span>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a href="#services">Cuisine</a><a href="#services">Salle de bain</a><a href="#services">Sous-sol</a>
+    </div>
+    <div class="credit"><span>© Granit &amp; Bois — entreprise fictive, site de démonstration</span><span>Site et chatbot par <b style="color:#fff">Givrik</b></span></div>
+  </div>
+</footer>
+
+<!-- Chatbot -->
+<button class="fab" id="fab" aria-label="Ouvrir le clavardage">💬<span class="dot"></span></button>
+<div class="chat" id="chat" role="dialog" aria-label="Assistant Granit & Bois">
+  <header>
+    <div class="av">🛠️</div>
+    <div><b>Assistant Granit &amp; Bois</b><small>● Répond tout de suite</small></div>
+    <button id="chat-x" aria-label="Fermer">×</button>
+  </header>
+  <div class="msgs" id="msgs"></div>
+  <div class="quick" id="quick"></div>
+  <form id="chat-form"><input id="chat-in" placeholder="Posez votre question…" autocomplete="off"><button aria-label="Envoyer">➤</button></form>
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURATION — pour un vrai client, on change seulement ça
+   ========================================================= */
+const TYPES = [
+  { id:'cuisine', e:'🍳', label:'Cuisine',        unit:'pi²', min:60,  max:400,  def:150, rate:[180,300,480],  base:6000,
+    desc:'Armoires, comptoirs, îlot, dosseret, électros encastrés. Plans 3D inclus.' },
+  { id:'sdb',     e:'🛁', label:'Salle de bain',  unit:'pi²', min:30,  max:150,  def:60,  rate:[260,400,600],  base:4000,
+    desc:'Douche en céramique, bain autoportant, vanité, plancher chauffant.' },
+  { id:'soussol', e:'🛋️', label:'Sous-sol',       unit:'pi²', min:200, max:1500, def:600, rate:[45,65,95],     base:5000,
+    desc:'Finition complète, chambre, salle familiale, isolation et insonorisation.' },
+  { id:'plancher',e:'🪵', label:'Planchers',      unit:'pi²', min:100, max:2000, def:500, rate:[9,14,22],      base:800,
+    desc:'Bois franc, vinyle, céramique. Retrait de l\'ancien et nivellement.' },
+  { id:'peinture',e:'🎨', label:'Peinture',       unit:'pièces', min:1, max:15, def:4,   rate:[550,800,1200], base:0,
+    desc:'Murs, plafonds, boiseries. Réparation du plâtre incluse.' },
+  { id:'autre',   e:'🔨', label:'Autre projet',   unit:'pi²', min:50,  max:2000, def:300, rate:[80,140,220],   base:3000,
+    desc:'Agrandissement, mur porteur, terrasse… parlons-en.' }
+];
+const PROJECTS = [
+  { title:'Salle de bain — Villeray', tag:'Salle de bain', weeks:3, price:'28 000 $', palette:'bath' },
+  { title:'Sous-sol — Laval',         tag:'Sous-sol',      weeks:7, price:'54 000 $', palette:'base' },
+  { title:'Cuisine — Verdun',         tag:'Cuisine',       weeks:5, price:'41 000 $', palette:'kit' }
+];
+
+const $ = s => document.querySelector(s);
+const money = n => Math.round(n / 500) * 500;
+const fmt = n => n.toLocaleString('fr-CA') + ' $';
+
+/* ---------- Illustrations (avant / après) ---------- */
+function kitchen(p){
+  // p = couleurs ; même cuisine dessinée « avant » et « après »
+  return `
+  <rect width="500" height="400" fill="${p.wall}"/>
+  <rect y="300" width="500" height="100" fill="${p.floor}"/>
+  ${p.planks ? Array.from({length:9},(_,i)=>`<line x1="${i*60}" y1="300" x2="${i*60-40}" y2="400" stroke="${p.planks}" stroke-width="2"/>`).join('') : ''}
+  <rect x="300" y="40" width="150" height="120" rx="4" fill="${p.window}"/>
+  <rect x="300" y="40" width="150" height="120" rx="4" fill="none" stroke="${p.frame}" stroke-width="8"/>
+  <line x1="375" y1="40" x2="375" y2="160" stroke="${p.frame}" stroke-width="6"/>
+  <rect x="30" y="40" width="240" height="90" fill="${p.upper}"/>
+  ${[0,1,2,3].map(i=>`<rect x="${36+i*60}" y="46" width="52" height="78" fill="none" stroke="${p.line}" stroke-width="2"/>`).join('')}
+  <rect x="30" y="130" width="240" height="64" fill="${p.splash}"/>
+  ${p.tiles ? Array.from({length:12},(_,i)=>`<line x1="${30+i*20}" y1="130" x2="${30+i*20}" y2="194" stroke="${p.tiles}" stroke-width="1"/>`).join('')+`<line x1="30" y1="152" x2="270" y2="152" stroke="${p.tiles}"/><line x1="30" y1="173" x2="270" y2="173" stroke="${p.tiles}"/>` : ''}
+  <rect x="20" y="194" width="460" height="14" fill="${p.counter}"/>
+  <rect x="30" y="208" width="440" height="92" fill="${p.lower}"/>
+  ${[0,1,2,3,4,5,6].map(i=>`<rect x="${36+i*62}" y="214" width="54" height="80" fill="none" stroke="${p.line}" stroke-width="2"/><rect x="${57+i*62}" y="220" width="12" height="3" rx="1.5" fill="${p.handle}"/>`).join('')}
+  ${p.island ? `<rect x="120" y="262" width="260" height="12" fill="${p.counter}"/><rect x="130" y="274" width="240" height="70" fill="${p.island}"/>` : ''}
+  ${p.lamp ? [170,250,330].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="70" stroke="#222" stroke-width="2"/><path d="M${x-18} 88 Q${x} 62 ${x+18} 88Z" fill="${p.lamp}"/><circle cx="${x}" cy="92" r="16" fill="#ffd89a" opacity=".35"/>`).join('') : `<circle cx="250" cy="20" r="14" fill="#e8e3c4"/>`}
+  ${p.plant ? `<rect x="400" y="168" width="22" height="26" rx="3" fill="#fff"/><circle cx="405" cy="160" r="12" fill="#5d8a5a"/><circle cx="418" cy="155" r="10" fill="#6f9e6a"/>` : ''}`;
+}
+const BEFORE = { wall:'#d9d2bf', floor:'#b9a98a', window:'#c9d6dc', frame:'#a89b80', upper:'#a07c4d', lower:'#9a7546', line:'#7e5f37', splash:'#e9e3d0', tiles:'#cfc5ab', counter:'#d8d0b8', handle:'#c9b98f' };
+const AFTER  = { wall:'#f3f1ec', floor:'#c9a47c', planks:'#b48f68', window:'#bfe0ee', frame:'#1d2329', upper:'#ffffff', lower:'#26313a', line:'#e7e4dc', splash:'#ffffff', tiles:'#e5e1d8', counter:'#f1efe9', handle:'#d4a84b', island:'#26313a', lamp:'#1d2329', plant:true };
+$('#ba-before').innerHTML = kitchen(BEFORE);
+$('#ba-after').innerHTML = kitchen({...AFTER, line:'#e7e4dc'});
+const baSet = v => { $('#ba-after').style.clipPath = `inset(0 0 0 ${v}%)`; $('#ba-handle').style.left = v + '%'; };
+$('#ba-range').oninput = e => baSet(e.target.value);
+
+function roomArt(kind){
+  if (kind === 'bath') return `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#eef1f2"/>${Array.from({length:10},(_,i)=>`<line x1="${i*40}" y1="0" x2="${i*40}" y2="210" stroke="#dde3e6"/>`).join('')}<rect y="210" width="400" height="90" fill="#9aa4aa"/><rect x="40" y="40" width="110" height="170" fill="#dfe8ec" stroke="#b9c4c9" stroke-width="3"/><circle cx="95" cy="70" r="12" fill="#c9a24b"/><path d="M200 190 h150 a10 10 0 0 1 10 10 v10 h-170 v-10 a10 10 0 0 1 10-10z" fill="#fff"/><rect x="210" y="208" width="130" height="30" rx="14" fill="#fff"/><rect x="250" y="60" width="70" height="90" rx="35" fill="#cfe2ea" stroke="#c9a24b" stroke-width="3"/></svg>`;
+  if (kind === 'base') return `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#e9e4da"/><rect y="220" width="400" height="80" fill="#8a6f55"/><rect x="40" y="150" width="200" height="70" rx="10" fill="#3b4a56"/><rect x="40" y="130" width="200" height="30" rx="10" fill="#4a5c6a"/><rect x="270" y="60" width="90" height="110" fill="#1d2329"/><rect x="276" y="66" width="78" height="98" fill="#2e6a8c"/><rect x="60" y="40" width="80" height="60" fill="#d8b48a"/><circle cx="300" cy="230" r="0"/><rect x="250" y="190" width="60" height="30" rx="4" fill="#c9a47c"/></svg>`;
+  return `<svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">${kitchen({...AFTER, upper:'#3f5e55', lower:'#3f5e55', island:'#3f5e55', line:'#557a70'})}</svg>`;
+}
+
+/* ---------- Services & projets ---------- */
+const priceFrom = t => fmt(money(t.base + t.rate[0] * (t.id === 'peinture' ? 1 : t.min)));
+$('#svc').innerHTML = TYPES.map(t => `
+  <div class="card reveal">
+    <div class="ic">${t.e}</div>
+    <h3>${t.label}</h3>
+    <p>${t.desc}</p>
+    <span class="from">À partir d'environ <b>${priceFrom(t)}</b></span>
+    <button type="button" data-start="${t.id}">Estimer ce projet →</button>
+  </div>`).join('');
+$('#proj').innerHTML = PROJECTS.map(p => `
+  <div class="proj reveal">
+    <div class="pic">${roomArt(p.palette)}<span>${p.tag}</span></div>
+    <div class="txt"><h3>${p.title}</h3><div class="meta"><span>Durée <b>${p.weeks} sem.</b></span><span>Budget <b>${p.price}</b></span></div></div>
+  </div>`).join('');
+
+/* ---------- Soumission en 4 étapes ---------- */
+const q = { type:null, size:null, finish:1, when:null };
+let step = 1;
+$('#types').innerHTML = TYPES.map(t => `<button type="button" class="opt" data-t="${t.id}"><span class="e">${t.e}</span><b>${t.label}</b></button>`).join('');
+
+function estimate(){
+  const t = TYPES.find(x => x.id === q.type); if (!t) return null;
+  const mid = t.base + t.rate[q.finish] * q.size;
+  return [money(mid * .85), money(mid * 1.15)];
+}
+function showEst(){
+  const e = estimate(); const s = e ? `${fmt(e[0])} – ${fmt(e[1])}` : '—';
+  $('#est').textContent = s; $('#est2').textContent = s;
+}
+function pickType(id){
+  q.type = id;
+  const t = TYPES.find(x => x.id === id);
+  document.querySelectorAll('.opt').forEach(b => b.classList.toggle('on', b.dataset.t === id));
+  const r = $('#size'); r.min = t.min; r.max = t.max; r.step = t.unit === 'pièces' ? 1 : 10; r.value = t.def; q.size = t.def;
+  $('#size-label').textContent = t.unit === 'pièces' ? 'Nombre de pièces' : 'Superficie approximative';
+  $('#p2-title').textContent = `${t.e} ${t.label} : parlez-nous du projet`;
+  $('#sum-type').textContent = `${t.label} · estimation indicative`;
+  $('#size-out').textContent = `${t.def} ${t.unit}`;
+  showEst();
+}
+$('#types').onclick = e => { const b = e.target.closest('.opt'); if (!b) return; pickType(b.dataset.t); go(2); };
+$('#size').oninput = e => { q.size = Number(e.target.value); $('#size-out').textContent = `${q.size} ${TYPES.find(x=>x.id===q.type).unit}`; showEst(); };
+function chipGroup(id, key, num){
+  $(id).onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    $(id).querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+    q[key] = num ? Number(b.dataset.v) : b.dataset.v; showEst();
+  };
+}
+chipGroup('#finish', 'finish', true); chipGroup('#when', 'when', false);
+
+// Téléphone : (514) 555-0123
+$('#q-phone').oninput = e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 10);
+  e.target.value = d.length > 6 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0,3)}) ${d.slice(3)}` : d;
+};
+
+function go(n){
+  step = n;
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', Number(p.dataset.p) === n));
+  document.querySelectorAll('#prog i').forEach((b, i) => b.classList.toggle('on', i < n));
+  $('#back').style.visibility = n > 1 && n < 5 ? 'visible' : 'hidden';
+  $('#navb').style.display = n === 5 ? 'none' : 'flex';
+  $('#prog').style.display = n === 5 ? 'none' : 'flex';
+  $('#next').textContent = n === 4 ? 'Envoyer ma demande ✓' : 'Continuer →';
+  $('#qerr').style.display = 'none';
+}
+function fail(m){ $('#qerr').textContent = m; $('#qerr').style.display = 'block'; }
+$('#back').onclick = () => go(step - 1);
+$('#next').onclick = async () => {
+  if (step === 1 && !q.type) return fail('Choisissez un type de travaux.');
+  if (step === 3 && !q.when) return fail('Indiquez quand vous souhaitez commencer.');
+  if (step < 4) return go(step + 1);
+  const name = $('#q-name').value.trim(), phone = $('#q-phone').value.trim(), city = $('#q-city').value.trim(), email = $('#q-email').value.trim();
+  if (name.length < 2) return fail('Entrez votre nom.');
+  if (phone.replace(/\D/g, '').length !== 10) return fail('Entrez un numéro de téléphone à 10 chiffres.');
+  if (!city) return fail('Indiquez votre ville ou quartier.');
+  if (email && !/^\S+@\S+\.\S+$/.test(email)) return fail('Le courriel ne semble pas valide.');
+  const t = TYPES.find(x => x.id === q.type), [lo, hi] = estimate();
+  const d = {
+    ref: Math.random().toString(36).slice(2, 6).toUpperCase(),
+    type: t.id, typeLabel: t.label, size: q.size, unit: t.unit,
+    finish: ['Essentiel','Confort','Haut de gamme'][q.finish],
+    when: q.when, message: $('#q-msg').value.trim().slice(0, 1000),
+    name, phone, email, city, estMin: lo, estMax: hi
+  };
+  $('#next').disabled = true; $('#next').textContent = 'Envoi…';
+  try {
+    await waitFor('sendQuote');
+    await window.sendQuote(d);
+    $('#done-txt').textContent = `Merci ${name.split(' ')[0]} ! Un chargé de projet vous appelle au ${phone} en moins de 24 h ouvrables pour planifier la visite gratuite.`;
+    $('#done-ref').textContent = `Demande #${d.ref} · ${t.label} · ${fmt(lo)} – ${fmt(hi)}`;
+    go(5);
+  } catch (err) {
+    console.error(err); fail("Oups, l'envoi n'a pas fonctionné. Réessayez ou appelez-nous au 514 555-0199.");
+  } finally { $('#next').disabled = false; if (step === 4) $('#next').textContent = 'Envoyer ma demande ✓'; }
+};
+$('#restart').onclick = () => {
+  Object.assign(q, { type:null, size:null, finish:1, when:null });
+  document.querySelectorAll('.opt,#when .chip').forEach(b => b.classList.remove('on'));
+  ['#q-msg','#q-name','#q-phone','#q-email','#q-city'].forEach(s => $(s).value = '');
+  go(1);
+};
+const waitFor = name => new Promise((res, rej) => {
+  let n = 0; (function t(){ if (window[name]) return res(); if (++n > 60) return rej(new Error('pas chargé')); setTimeout(t, 100); })();
+});
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-start]'); if (!s) return;
+  pickType(s.dataset.start); go(2);
+  $('#soumission').scrollIntoView({ behavior:'smooth' });
+});
+
+/* ---------- Chatbot ---------- */
+const BOT = [
+  { k:['cuisine'], a:"Une cuisine complète prend 4 à 8 semaines. Pour 150 pi² en finition « Confort », comptez environ 43 000 à 59 000 $. Voulez-vous une estimation pour votre cuisine ?", start:'cuisine' },
+  { k:['salle de bain','sdb','douche','bain'], a:"Une salle de bain se fait en 2 à 4 semaines. Pour 60 pi² en finition « Confort », c'est environ 24 000 à 32 000 $. On estime la vôtre ?", start:'sdb' },
+  { k:['sous-sol','sous sol','soussol'], a:"La finition d'un sous-sol prend 5 à 8 semaines. On s'occupe aussi de l'isolation et de l'insonorisation. On estime le vôtre ?", start:'soussol' },
+  { k:['délai','delai','long','combien de temps','quand','disponib'], a:"On peut généralement commencer d'ici 3 à 6 semaines après la signature. La durée exacte de votre chantier est écrite dans la soumission." },
+  { k:['prix','coût','cout','combien','cher','budget','estimation','estimer'], a:"Ça dépend surtout de la superficie et du niveau de finition. Le plus simple : notre estimateur vous donne une fourchette en 1 minute. Je vous y amène ?", go:true },
+  { k:['rbq','licence','assur','garantie','garanti'], a:"On détient une licence RBQ d'entrepreneur général et une assurance responsabilité. La main-d'œuvre est garantie 5 ans, et les matériaux selon la garantie du fabricant." },
+  { k:['permis','ville','arrondissement'], a:"On s'occupe des demandes de permis pour vous, auprès de votre ville ou de votre arrondissement. C'est inclus dans le service." },
+  { k:['financ','payer','paiement','versement','dépôt','depot'], a:"Le paiement se fait par étapes : un dépôt à la signature, puis des versements à l'avancement des travaux. Des options de financement sont aussi possibles." },
+  { k:['zone','secteur','laval','longueuil','rive','déplac','deplac','où','ou êtes'], a:"On travaille dans tout le Grand Montréal : Montréal, Laval, Longueuil, Brossard et environs. La visite est gratuite." },
+  { k:['visite','rendez','rencontr','soumission'], a:"La visite est gratuite et dure environ 45 minutes. Laissez-nous vos coordonnées dans le formulaire et on vous rappelle en moins de 24 h ouvrables pour la planifier.", go:true },
+  { k:['téléphone','telephone','appeler','numéro','numero','contact'], a:"Vous pouvez nous appeler au 514 555-0199, du lundi au vendredi de 7 h à 17 h. Ou laissez une demande en ligne, on vous rappelle." },
+  { k:['bonjour','salut','allo','hello','yo'], a:"Bonjour ! 👋 Je peux vous donner une idée des prix, des délais, ou vous aider à demander une soumission gratuite." },
+  { k:['merci'], a:"Avec plaisir ! N'hésitez pas si vous avez d'autres questions." }
+];
+const QUICK = ['Combien ça coûte ?', 'Délais', 'Licence RBQ', 'Financement', 'Demander une soumission'];
+let opened = false;
+function add(t, who){ const m = document.createElement('div'); m.className = 'm ' + who; m.textContent = t; $('#msgs').appendChild(m); $('#msgs').scrollTop = 1e6; }
+function reply(text){
+  add(text, 'me');
+  const ty = document.createElement('div'); ty.className = 'm bot typing'; ty.innerHTML = '<i></i><i></i><i></i>'; $('#msgs').appendChild(ty); $('#msgs').scrollTop = 1e6;
+  const low = text.toLowerCase();
+  const hit = BOT.find(b => b.k.some(k => low.includes(k)));
+  setTimeout(() => {
+    ty.remove();
+    add(hit ? hit.a : "Bonne question ! Le mieux est d'en parler avec un chargé de projet : laissez vos coordonnées dans le formulaire de soumission et on vous rappelle en moins de 24 h. Vous pouvez aussi appeler au 514 555-0199.", 'bot');
+    if (hit && (hit.go || hit.start)) {
+      const b = document.createElement('button'); b.className = 'btn'; b.style.cssText = 'align-self:flex-start;padding:9px 16px;font-size:.85rem';
+      b.textContent = 'Estimer mon projet →';
+      b.onclick = () => { if (hit.start) { pickType(hit.start); go(2); } $('#chat').classList.remove('open'); $('#soumission').scrollIntoView({ behavior:'smooth' }); };
+      $('#msgs').appendChild(b); $('#msgs').scrollTop = 1e6;
+    }
+  }, 650);
+}
+$('#quick').innerHTML = QUICK.map(x => `<button type="button">${x}</button>`).join('');
+$('#quick').onclick = e => { if (e.target.tagName === 'BUTTON') reply(e.target.textContent); };
+$('#fab').onclick = () => {
+  $('#chat').classList.toggle('open'); $('#fab .dot') && $('#fab .dot').remove();
+  if (!opened) { opened = true; setTimeout(() => add("Bonjour ! 👋 Je suis l'assistant de Granit & Bois. Une question sur les prix, les délais ou une soumission ?", 'bot'), 300); }
+};
+$('#chat-x').onclick = () => $('#chat').classList.remove('open');
+$('#chat-form').onsubmit = e => { e.preventDefault(); const v = $('#chat-in').value.trim(); if (!v) return; $('#chat-in').value = ''; reply(v); };
+
+/* ---------- Apparition au défilement ---------- */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold:.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<script type="module">
+/* =========================================================
+   ENVOI DES DEMANDES
+   Tant que firebaseConfig n'est pas rempli, la démo garde les
+   demandes dans ce navigateur (localStorage) : ouvre ensuite
+   entrepreneur.html dans le même navigateur pour les voir.
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyBJTTTx1GLP4riFVm-Lh3iSzFa5i0Zs3ug",
+  authDomain: "granit-et-bois.firebaseapp.com",
+  projectId: "granit-et-bois",
+  storageBucket: "granit-et-bois.firebasestorage.app",
+  messagingSenderId: "173899075129",
+  appId: "1:173899075129:web:b39275e35ea0426a59c7e8"
+};
+
+if (firebaseConfig.apiKey === "A_REMPLACER") {
+  window.sendQuote = async d => {
+    const all = JSON.parse(localStorage.getItem('gb-demandes') || '[]');
+    all.unshift({ ...d, id: d.ref, status: 'nouvelle', createdAt: Date.now() });
+    localStorage.setItem('gb-demandes', JSON.stringify(all));
+  };
+} else {
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js");
+  const { getFirestore, collection, addDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
+  const db = getFirestore(initializeApp(firebaseConfig));
+  window.sendQuote = d => addDoc(collection(db, 'demandes'), { ...d, status: 'nouvelle', createdAt: serverTimestamp() });
+}
+</script>
+</body>
+</html>
