@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#f6f4ef;--paper:#fff;--ink:#1d2329;--ink2:#4a535c;--muted:#7b848c;--line:#e3dfd6;--accent:#e8772e;--soft:#fbeee4;
-        --s-nouvelle:#e8772e;--s-contactee:#3b82c4;--s-visite:#8b5cf6;--s-gagnee:#2f8f5b;--s-perdue:#9aa1a7}
+  :root{--bg:#eef1f4;--paper:#fff;--ink:#13202b;--ink2:#46535f;--muted:#7a8692;--line:#dbe1e7;--accent:#f5b400;--soft:#fff4cc;
+        --s-nouvelle:#c98a00;--s-contactee:#3b82c4;--s-visite:#8b5cf6;--s-gagnee:#2f8f5b;--s-perdue:#9aa1a7}
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
   h1,h2,b.big{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
@@ -20,7 +20,7 @@
   .login h1{font-size:1.8rem}.login p{color:var(--muted);font-size:.9rem;margin-top:-8px}
   input{padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
   input:focus{outline:none;border-color:var(--accent)}
-  .btn{padding:13px;border-radius:50px;border:none;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+  .btn{padding:13px;border-radius:50px;border:none;background:var(--accent);color:var(--ink);font-weight:600;cursor:pointer}
   .err{color:#c0392b;font-size:.88rem;min-height:1.2em}
   .app{display:none}
   header{background:var(--ink);color:#fff;padding:16px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
@@ -34,7 +34,7 @@
   .stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
   .stat b{display:block;font-family:'Space Grotesk';font-size:1.8rem;line-height:1.1}
   .stat small{color:var(--muted);font-size:.8rem}
-  .stat.hot b{color:var(--accent)}
+  .stat.hot b{color:var(--s-nouvelle)}
   .filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;padding-bottom:4px}
   .f{flex:0 0 auto;padding:8px 15px;border-radius:50px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:.88rem;color:var(--ink)}
   .f.on{background:var(--ink);color:#fff;border-color:var(--ink)}
