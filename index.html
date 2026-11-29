@@ -245,7 +245,7 @@
         <a href="#projets" class="btn ghost">Voir nos réalisations</a>
       </div>
       <div class="trust">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Licence RBQ</b>Entrepreneur général</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Licence RBQ : 0000-0000-00</b>Entrepreneur général (numéro fictif)</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg><span><b>Garantie 5 ans</b>Main-d'œuvre</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Prix ferme</b>En 48 h</span></div>
       </div>
@@ -367,7 +367,7 @@
         <h3>Où vous joindre ?</h3>
         <div class="row2">
           <div class="field"><label for="q-name">Nom complet</label><input type="text" id="q-name" maxlength="60" autocomplete="name"></div>
-          <div class="field"><label for="q-phone">Téléphone</label><input type="tel" id="q-phone" maxlength="14" autocomplete="tel" placeholder="(514) 555-0123"></div>
+          <div class="field"><label for="q-phone">Téléphone</label><input type="tel" id="q-phone" maxlength="12" autocomplete="tel" placeholder="000 000-0000"></div>
         </div>
         <div class="row2">
           <div class="field"><label for="q-email">Courriel <small>(facultatif)</small></label><input type="email" id="q-email" maxlength="80" autocomplete="email"></div>
@@ -435,7 +435,7 @@
       <h4>Services</h4>
       <a href="#services">Cuisine</a><a href="#services">Salle de bain</a><a href="#services">Sous-sol</a>
     </div>
-    <div class="credit"><span>© Granit &amp; Bois — entreprise fictive, site de démonstration</span><span>Site et chatbot par <b style="color:#fff">Givrik</b> · <a href="entrepreneur.html" style="color:inherit;opacity:.8">Espace entrepreneur</a> · <a href="politique-confidentialite.html" style="color:inherit;opacity:.8">Confidentialité</a></span></div>
+    <div class="credit"><span>© Granit &amp; Bois — entreprise fictive, site de démonstration · Licence RBQ : 0000-0000-00 (fictive)</span><span>Site et chatbot par <b style="color:#fff">Givrik</b> · <a href="entrepreneur.html" style="color:inherit;opacity:.8">Espace entrepreneur</a> · <a href="politique-confidentialite.html" style="color:inherit;opacity:.8">Confidentialité</a></span></div>
   </div>
 </footer>
 
@@ -566,10 +566,10 @@ function chipGroup(id, key, num){
 }
 chipGroup('#finish', 'finish', true); chipGroup('#when', 'when', false);
 
-// Téléphone : (514) 555-0123
+// Téléphone : 514 555-0123
 $('#q-phone').oninput = e => {
   const d = e.target.value.replace(/\D/g, '').slice(0, 10);
-  e.target.value = d.length > 6 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0,3)}) ${d.slice(3)}` : d;
+  e.target.value = d.length > 6 ? `${d.slice(0,3)} ${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `${d.slice(0,3)} ${d.slice(3)}` : d;
 };
 
 function go(n){
@@ -634,7 +634,7 @@ const BOT = [
   { k:['sous-sol','sous sol','soussol'], a:"La finition d'un sous-sol prend 5 à 8 semaines. On s'occupe aussi de l'isolation et de l'insonorisation. On estime le vôtre ?", start:'soussol' },
   { k:['délai','delai','long','combien de temps','quand','disponib'], a:"On peut généralement commencer d'ici 3 à 6 semaines après la signature. La durée exacte de votre chantier est écrite dans la soumission." },
   { k:['prix','coût','cout','combien','cher','budget','estimation','estimer'], a:"Ça dépend surtout de la superficie et du niveau de finition. Le plus simple : notre estimateur vous donne une fourchette en 1 minute. Je vous y amène ?", go:true },
-  { k:['rbq','licence','assur','garantie','garanti'], a:"On détient une licence RBQ d'entrepreneur général et une assurance responsabilité. La main-d'œuvre est garantie 5 ans, et les matériaux selon la garantie du fabricant." },
+  { k:['rbq','licence','assur','garantie','garanti'], a:"On détient une licence RBQ d'entrepreneur général (numéro 0000-0000-00 dans cette démo) et une assurance responsabilité. La main-d'œuvre est garantie 5 ans, et les matériaux selon la garantie du fabricant." },
   { k:['permis','ville','arrondissement'], a:"On s'occupe des demandes de permis pour vous, auprès de votre ville ou de votre arrondissement. C'est inclus dans le service." },
   { k:['financ','payer','paiement','versement','dépôt','depot'], a:"Le paiement se fait par étapes : un dépôt à la signature, puis des versements à l'avancement des travaux. Des options de financement sont aussi possibles." },
   { k:['zone','secteur','laval','longueuil','rive','déplac','deplac','où','ou êtes'], a:"On travaille dans tout le Grand Montréal : Montréal, Laval, Longueuil, Brossard et environs. La visite est gratuite." },
